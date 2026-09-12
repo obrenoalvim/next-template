@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repo and on checkout, regardless of a
+# contributor's local core.autocrlf setting. Without this, a Windows clone
+# with the common core.autocrlf=true default checks files out with CRLF,
+# and `npm run format:check` (a CI gate) then flags nearly every file.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
