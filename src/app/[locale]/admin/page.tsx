@@ -36,7 +36,9 @@ export default async function AdminPage() {
               <tr key={user.id} className="border-b last:border-0">
                 <td className="px-4 py-2">{user.email}</td>
                 <td className="px-4 py-2">{user.role ?? "user"}</td>
-                <td className="px-4 py-2">{user.banned ? "yes" : "no"}</td>
+                <td className="px-4 py-2">
+                  {user.banned ? t("yes") : t("no")}
+                </td>
               </tr>
             ))}
           </tbody>
