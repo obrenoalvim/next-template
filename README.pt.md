@@ -2,6 +2,8 @@
 
 # next-template
 
+<img src=".github/social-preview.png" alt="next-template: Next.js starter, ready to build on." width="860">
+
 [![CI](https://github.com/obrenoalvim/next-template/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/next-template/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Template base pronto pra produção pra novos projetos: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, Postgres + Drizzle, Better Auth (email/senha, verificação de email, redefinição de senha, rate limiting), i18n, dark mode, log estruturado e Docker — tudo já configurado e testado de ponta a ponta. Clona, roda um comando, e já começa pela sua primeira feature em vez da quinta integração de auth.
