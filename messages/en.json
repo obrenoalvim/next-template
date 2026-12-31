@@ -107,7 +107,9 @@
     "subtitle": "All registered users.",
     "email": "Email",
     "role": "Role",
-    "banned": "Banned"
+    "banned": "Banned",
+    "yes": "Yes",
+    "no": "No"
   },
   "account": {
     "title": "Account",

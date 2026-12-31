@@ -106,8 +106,10 @@
     "title": "Admin",
     "subtitle": "Todos os usuários cadastrados.",
     "email": "Email",
-    "role": "Role",
-    "banned": "Banido"
+    "role": "Perfil",
+    "banned": "Banido",
+    "yes": "Sim",
+    "no": "Não"
   },
   "account": {
     "title": "Conta",
