@@ -12,11 +12,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Link, useRouter } from "@/i18n/navigation";
 import { signIn } from "@/lib/auth-client";
+import { authErrorKey } from "@/lib/auth-error";
 import { createLoginSchema, type LoginInput } from "@/lib/validations/auth";
 
 export default function LoginPage() {
   const router = useRouter();
   const t = useTranslations("auth.login");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("auth.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -41,7 +43,8 @@ export default function LoginPage() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));

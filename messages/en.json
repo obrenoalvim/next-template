@@ -93,6 +93,13 @@
       "emailInvalid": "Invalid email",
       "passwordRequired": "Password is required",
       "passwordMin": "Password must be at least 8 characters"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password.",
+      "userExists": "An account with this email already exists.",
+      "wrongPassword": "Incorrect password.",
+      "invalidToken": "This reset link is invalid or expired.",
+      "rateLimited": "Too many attempts. Wait a minute and try again."
     }
   },
   "dashboard": {
@@ -166,6 +173,8 @@
     "columnCreated": "Created",
     "loading": "Loading...",
     "empty": "No notes yet.",
+    "loadError": "Could not load your notes.",
+    "retry": "Try again",
     "validation": {
       "titleRequired": "Title is required",
       "contentRequired": "Content is required"

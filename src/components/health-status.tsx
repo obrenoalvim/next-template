@@ -8,7 +8,7 @@ type HealthResponse = { status: "ok" | "error"; database: "up" | "down" };
 
 export function HealthStatus() {
   const t = useTranslations("dashboard");
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryKey: ["health"],
     queryFn: () => api.get<HealthResponse>("/api/health"),
     refetchInterval: 30_000,
@@ -22,7 +22,7 @@ export function HealthStatus() {
     );
   }
 
-  const up = data?.database === "up";
+  const up = !isError && data?.database === "up";
 
   return (
     <span className="text-muted-foreground flex items-center gap-1.5 text-sm">

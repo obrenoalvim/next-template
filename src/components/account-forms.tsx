@@ -23,6 +23,7 @@ import {
   deleteUser,
   signOut,
 } from "@/lib/auth-client";
+import { authErrorKey } from "@/lib/auth-error";
 import {
   createUpdateProfileSchema,
   createChangePasswordSchema,
@@ -45,6 +46,7 @@ export function AccountForms({ name, email }: { name: string; email: string }) {
 function ProfileCard({ name, email }: { name: string; email: string }) {
   const router = useRouter();
   const t = useTranslations("account.profile");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("account.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -64,7 +66,8 @@ function ProfileCard({ name, email }: { name: string; email: string }) {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));
@@ -97,6 +100,7 @@ function ProfileCard({ name, email }: { name: string; email: string }) {
 
 function PasswordCard() {
   const t = useTranslations("account.password");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("account.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -122,7 +126,8 @@ function PasswordCard() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));
@@ -179,6 +184,7 @@ function PasswordCard() {
 function DangerZoneCard() {
   const router = useRouter();
   const t = useTranslations("account.danger");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("account.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -197,7 +203,8 @@ function DangerZoneCard() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));

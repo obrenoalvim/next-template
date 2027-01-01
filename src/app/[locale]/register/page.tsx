@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Link, useRouter } from "@/i18n/navigation";
 import { signUp } from "@/lib/auth-client";
+import { authErrorKey } from "@/lib/auth-error";
 import {
   createRegisterSchema,
   type RegisterInput,
@@ -20,6 +21,7 @@ import {
 export default function RegisterPage() {
   const router = useRouter();
   const t = useTranslations("auth.register");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("auth.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -44,7 +46,8 @@ export default function RegisterPage() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));

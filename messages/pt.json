@@ -93,6 +93,13 @@
       "emailInvalid": "Email inválido",
       "passwordRequired": "Senha é obrigatória",
       "passwordMin": "Senha precisa ter pelo menos 8 caracteres"
+    },
+    "errors": {
+      "invalidCredentials": "Email ou senha inválidos.",
+      "userExists": "Já existe uma conta com esse email.",
+      "wrongPassword": "Senha incorreta.",
+      "invalidToken": "Esse link de redefinição é inválido ou expirou.",
+      "rateLimited": "Muitas tentativas. Espere um minuto e tente de novo."
     }
   },
   "dashboard": {
@@ -166,6 +173,8 @@
     "columnCreated": "Criada em",
     "loading": "Carregando...",
     "empty": "Nenhuma nota ainda.",
+    "loadError": "Não foi possível carregar suas notas.",
+    "retry": "Tentar de novo",
     "validation": {
       "titleRequired": "Título é obrigatório",
       "contentRequired": "Conteúdo é obrigatório"

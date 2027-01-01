@@ -50,7 +50,12 @@ export function NotesView() {
     { id: "createdAt", desc: true },
   ]);
 
-  const { data: notes, isPending } = useQuery({
+  const {
+    data: notes,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery({
     queryKey: ["notes"],
     queryFn: () => api.get<Note[]>("/api/notes"),
   });
@@ -195,6 +200,22 @@ export function NotesView() {
                   className="text-muted-foreground text-center"
                 >
                   {t("loading")}
+                </TableCell>
+              </TableRow>
+            ) : isLoadingError ? (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="text-center">
+                  <p role="alert" className="text-destructive text-sm">
+                    {t("loadError")}
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="mt-2"
+                    onClick={() => refetch()}
+                  >
+                    {t("retry")}
+                  </Button>
                 </TableCell>
               </TableRow>
             ) : table.getRowModel().rows.length === 0 ? (
