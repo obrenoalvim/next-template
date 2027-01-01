@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, KeyRound } from "lucide-react";
@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { requestPasswordReset } from "@/lib/auth-client";
+import { authErrorKey } from "@/lib/auth-error";
 import {
   createForgotPasswordSchema,
   type ForgotPasswordInput,
@@ -19,7 +20,9 @@ import {
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth.forgotPassword");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("auth.validation");
+  const locale = useLocale();
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const {
@@ -39,12 +42,13 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     const { error } = await requestPasswordReset({
       email: values.email,
-      redirectTo: "/reset-password",
+      redirectTo: getPathname({ href: "/reset-password", locale }),
     });
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     setSent(true);

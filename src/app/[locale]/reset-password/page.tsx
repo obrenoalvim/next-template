@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Link, useRouter } from "@/i18n/navigation";
 import { resetPassword } from "@/lib/auth-client";
+import { authErrorKey } from "@/lib/auth-error";
 import {
   createResetPasswordSchema,
   type ResetPasswordInput,
@@ -23,6 +24,7 @@ function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const t = useTranslations("auth.resetPassword");
+  const te = useTranslations("auth.errors");
   const tv = useTranslations("auth.validation");
   const [loading, setLoading] = useState(false);
   const {
@@ -49,7 +51,8 @@ function ResetPasswordForm() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message ?? t("genericError"));
+      const key = authErrorKey(error);
+      toast.error(key ? te(key) : t("genericError"));
       return;
     }
     toast.success(t("success"));
