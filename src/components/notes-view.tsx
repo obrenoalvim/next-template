@@ -43,6 +43,8 @@ import {
 
 const columnHelper = createColumnHelper<Note>();
 
+const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
+
 export function NotesView() {
   const t = useTranslations("notes");
   const queryClient = useQueryClient();
@@ -112,6 +114,7 @@ export function NotesView() {
     }),
     columnHelper.display({
       id: "actions",
+      header: () => <span className="sr-only">{t("columnActions")}</span>,
       cell: ({ row }) => (
         <Button
           variant="ghost"
@@ -174,21 +177,35 @@ export function NotesView() {
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    className="cursor-pointer select-none"
-                    onClick={header.column.getToggleSortingHandler()}
-                  >
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
-                    {{ asc: " ↑", desc: " ↓" }[
-                      header.column.getIsSorted() as string
-                    ] ?? null}
-                  </TableHead>
-                ))}
+                {headerGroup.headers.map((header) => {
+                  const sorted = header.column.getIsSorted();
+                  const label = flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
+                  );
+                  return (
+                    <TableHead
+                      key={header.id}
+                      aria-sort={sorted ? ARIA_SORT[sorted] : undefined}
+                    >
+                      {header.column.getCanSort() ? (
+                        <button
+                          type="button"
+                          className="focus-visible:ring-ring/50 cursor-pointer rounded-sm outline-none select-none focus-visible:ring-3"
+                          onClick={header.column.getToggleSortingHandler()}
+                        >
+                          {label}
+                          <span aria-hidden="true">
+                            {{ asc: " ↑", desc: " ↓" }[sorted as string] ??
+                              null}
+                          </span>
+                        </button>
+                      ) : (
+                        label
+                      )}
+                    </TableHead>
+                  );
+                })}
               </TableRow>
             ))}
           </TableHeader>

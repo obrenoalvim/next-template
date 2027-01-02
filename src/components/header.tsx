@@ -15,12 +15,12 @@ export function Header() {
 
   return (
     <header className="border-b">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
         <Link href="/" className="font-semibold">
           {t("brand")}
         </Link>
 
-        <nav className="flex items-center gap-3">
+        <nav className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <LocaleSwitcher />
           <ThemeToggle />
           {isPending ? null : session ? (
@@ -38,7 +38,7 @@ export function Header() {
               )}
               <Link
                 href="/account"
-                className="text-muted-foreground hover:text-foreground text-sm"
+                className="text-muted-foreground hover:text-foreground text-sm wrap-anywhere"
               >
                 {session.user.name.trim() || session.user.email}
               </Link>

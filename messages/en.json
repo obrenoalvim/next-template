@@ -171,6 +171,7 @@
     "columnTitle": "Title",
     "columnContent": "Content",
     "columnCreated": "Created",
+    "columnActions": "Actions",
     "loading": "Loading...",
     "empty": "No notes yet.",
     "loadError": "Could not load your notes.",
